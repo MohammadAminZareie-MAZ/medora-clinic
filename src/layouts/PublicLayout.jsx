@@ -1,0 +1,15 @@
+import {useState} from 'react';import {Link,NavLink,Outlet,useNavigate} from 'react-router-dom';import {Menu,X,Activity} from 'lucide-react';import {useDB} from '../store/db';import {Btn} from '../components/ui';
+const nav=[['/doktorlar','Doktorlar'],['/hizmetler','Hizmetler'],['/hakkimizda','Hakkımızda'],['/iletisim','İletişim'],['/sss','SSS']];
+export default function PublicLayout(){const [o,setO]=useState(false);const {user,logout,settings}=useDB();const nv=useNavigate();
+ return <div className="flex min-h-screen flex-col">
+ <div className="no-print bg-navy px-4 py-1.5 text-center text-xs text-white">Bu site bir portföy demosudur. Gerçek klinik, doktor, hasta kaydı veya ödeme hizmeti değildir.</div>
+ <header className="no-print sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur"><div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+ <Link to="/" className="flex items-center gap-2 text-lg font-bold text-navy"><span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-white"><Activity size={20}/></span>{settings.clinicName}</Link>
+ <nav className="hidden items-center gap-6 md:flex" aria-label="Ana menü">{nav.map(([to,l])=><NavLink key={to} to={to} className={({isActive})=>`text-sm ${isActive?'font-semibold text-primary':'text-ink hover:text-primary'}`}>{l}</NavLink>)}</nav>
+ <div className="hidden items-center gap-2 md:flex">{user?<><Link to={user.role==='Hasta'?'/randevularim':'/panel'} className="text-sm text-primary">{user.role==='Hasta'?'Randevularım':'Panel'}</Link><Btn v="ghost" onClick={()=>{logout();nv('/')}}>Çıkış</Btn></>:<Link to="/giris" className="text-sm text-navy">Giriş</Link>}<Btn onClick={()=>nv('/randevu')}>Randevu Al</Btn></div>
+ <button className="md:hidden" aria-label="Menü" onClick={()=>setO(!o)}>{o?<X/>:<Menu/>}</button></div>
+ {o&&<div className="space-y-1 border-t border-line px-4 py-3 md:hidden" onClick={()=>setO(false)}>{[...nav,['/randevu','Randevu Al'],user?[user.role==='Hasta'?'/randevularim':'/panel','Hesabım']:['/giris','Giriş']].map(([to,l])=><Link key={to} to={to} className="block rounded-lg px-3 py-2 text-sm hover:bg-softTeal">{l}</Link>)}</div>}</header>
+ <main className="flex-1"><Outlet/></main>
+ <footer className="no-print mt-16 bg-navy text-white"><div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 text-sm md:grid-cols-3"><div><p className="text-lg font-bold">{settings.clinicName}</p><p className="mt-2 text-white/70">Sağlığınız için doğru zamanda, doğru yerde.</p></div>
+ <div><p className="font-semibold">Hızlı Bağlantılar</p><ul className="mt-2 space-y-1 text-white/70">{[...nav,['/gizlilik','Gizlilik']].map(([to,l])=><li key={to}><Link to={to}>{l}</Link></li>)}</ul></div>
+ <div><p className="font-semibold">İletişim (demo)</p><p className="mt-2 text-white/70">{settings.address}<br/>{settings.phone}<br/>{settings.email}</p></div></div><p className="border-t border-white/10 py-4 text-center text-xs text-white/60">© 2026 MEDORA CLINIC — Demo proje, tüm veriler kurgusaldır.</p></footer></div>}

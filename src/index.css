@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@theme{--color-bg:#F6F9FA;--color-primary:#167D82;--color-primaryDark:#105C62;--color-navy:#172B3A;--color-ink:#24333D;--color-muted:#74838C;--color-line:#E4ECEE;--color-success:#26966F;--color-warning:#D99A36;--color-danger:#D65B62;--color-softTeal:#E7F4F2;--font-sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{background:#F6F9FA;color:#24333D;overflow-x:hidden}
+:focus-visible{outline:2px solid #167D82;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.no-print{display:none!important}}
